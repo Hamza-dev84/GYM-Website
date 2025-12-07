@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SJ Beastmode Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+            padding-top: 70px; /* Space for fixed topbar */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Top Bar & Navbar */
+        .topbar {
+            background-color: #000;
+            color: #fff;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topbar .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #ff4500;
+        }
+
+        .navbar .listone {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .listone li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #ff4500;
+        }
+
+        .lisinlist {
+            display: none;
+            position: absolute;
+            background: #000;
+            padding: 10px 0;
+            list-style: none;
+            text-align: left;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            top: 100%;
+            left: 0;
+            z-index: 999;
+        }
+
+        .lisinlist li {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .lisinlist li a {
+            padding: 8px 20px;
+            white-space: nowrap;
+        }
+
+        .listone li:hover .lisinlist {
+            display: block;
+        }
+
+        .lisinlist li:hover {
+            background-color: #333;
+        }
+
+        .contact-number {
+            color: #ff4500;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none; /* Hidden by default, shown on smaller screens */
+            font-size: 30px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* Services Banner Section */
+        .services-banner {
+            background: url('Images/services-banner-bg.jpg') no-repeat center center/cover;
+            position: relative;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        .services-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .services-banner p, .services-banner h1 {
+            position: relative;
+            z-index: 2;
+        }
+        .services-banner p {
+            margin-top: 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .services-banner p span {
+            color: #ff4500;
+        }
+        .services-banner h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 50px;
+            line-height: 1.2;
+        }
+
+        /* Our Services Section */
+        .services-section {
+            padding: 60px 0;
+        }
+
+        .section-heading {
+            font-size: 38px;
+            color: #333;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            margin: 0 0 50px 0;
+        }
+
+        .service-item-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            gap: 40px;
+            perspective: 1000px; /* Added for 3D effect on children */
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: calc(50% - 20px);
+            min-width: 300px;
+            text-align: center;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d; /* Important for 3D transforms */
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px) translateZ(20px); /* Lift and move forward in 3D space */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* More pronounced shadow for depth */
+        }
+
+        .service-item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .service-item-content {
+            padding: 25px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .service-item-content p:first-child {
+            font-size: 16px;
+            color: #ff4500;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-item-content h2 {
+            text-transform: uppercase;
+            color: #000;
+            font-weight: 900;
+            font-size: 28px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .service-item-content .description-text {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .testimonials-section .section-heading {
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-carousel {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            perspective: 1000px; /* Added for 3D effect on children */
+        }
+
+        .testimonial-card {
+            background: #333;
+            padding: 30px;
+            border-radius: 10px;
+            width: calc(50% - 20px);
+            min-width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            text-align: left;
+            transform-style: preserve-3d; /* Important for 3D transforms */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px) translateZ(20px); /* Lift and move forward in 3D space */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); /* More pronounced shadow for depth */
+        }
+
+        .testimonial-card::before {
+            content: "\201C";
+            font-family: Arial, sans-serif;
+            font-size: 80px;
+            color: rgba(255, 69, 0, 0.4);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            z-index: 0;
+            line-height: 1;
+        }
+
+        .testimonial-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff4500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #ccc;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .testimonial-card .author-title {
+            font-size: 14px;
+            color: #aaa;
+            display: block;
+        }
+
+        /* Footer (Consistent across all pages) */
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 60px 20px 20px 20px;
+            font-size: 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-content > div {
+            width: 23%;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #ff4500;
+        }
+
+        .footer-content p, .footer-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-content ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .footer-content ul li a:hover {
+            color: #ff4500;
+        }
+
+        .footer-posts li span {
+            display: block;
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .footer-posts li a {
+            font-weight: bold;
+        }
+
+        .footer-contact .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: flex-start;
+        }
+
+        .footer-contact .social-icons a {
+            color: #ccc;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact .social-icons a:hover {
+            color: #ff4500;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 15px;
+            color: #999;
+        }
+
+        .footer-bottom span {
+            color: #ff4500;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .owner-name {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .navbar .listone {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            .listone li {
+                margin: 0 10px;
+            }
+            .services-banner h1 {
+                font-size: 40px;
+            }
+            .section-heading {
+                font-size: 32px;
+            }
+            .service-item {
+                width: calc(50% - 20px); /* Keep two per row */
+            }
+            .testimonial-card {
+                width: calc(50% - 20px); /* Keep two per row */
+            }
+            .footer-content > div {
+                width: 48%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px; /* Adjust for fixed topbar */
+            }
+            .topbar {
+                flex-direction: row; /* Keep logo and hamburger on one line */
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 20px;
+            }
+            .topbar .logo {
+                margin-bottom: 0;
+            }
+            .navbar {
+                display: none; /* Hide regular menu on small screens */
+                flex-direction: column;
+                width: 100%;
+                background-color: #000;
+                position: absolute;
+                top: 70px; /* Below the topbar */
+                left: 0;
+                padding: 10px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+                max-height: 0; /* Initially collapsed */
+                overflow: hidden;
+                transition: max-height 0.3s ease-out; /* Smooth transition */
+            }
+
+            .navbar.active {
+                display: flex;
+                max-height: 500px; /* Sufficient height to show all menu items */
+            }
+
+            .listone li {
+                margin: 0;
+                text-align: center;
+                border-bottom: 1px solid #333; /* Separator for menu items */
+                width: 100%;
+            }
+            .listone li:last-child {
+                border-bottom: none;
+            }
+            .navbar ul li a {
+                padding: 15px 0;
+            }
+            .lisinlist {
+                position: static; /* Allow dropdown to flow in mobile menu */
+                width: 100%;
+                box-shadow: none;
+                padding-left: 0; /* Remove indent for dropdowns in mobile menu */
+                background: #000;
+                text-align: center;
+            }
+            .lisinlist li a {
+                padding: 8px 10px; /* Adjust padding for dropdown links */
+            }
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+            .topbar .contact-number {
+                display: none; /* Hide contact number on small screens */
+            }
+
+            .services-banner {
+                height: 200px;
+                margin-bottom: 20px;
+            }
+            .services-banner h1 {
+                font-size: 30px;
+            }
+            .section-heading {
+                font-size: 28px;
+                margin: 30px 0 20px 0;
+            }
+            .service-item-group {
+                gap: 20px;
+            }
+            .service-item {
+                width: 90%; /* One item per row */
+                min-width: unset;
+                flex-direction: column; /* Ensure vertical stack */
+            }
+            .service-item-content {
+                text-align: center; /* Center text for single column */
+            }
+            .service-item-content .description-text {
+                text-align: center; /* Center description text for single column */
+            }
+            .testimonial-carousel {
+                gap: 20px;
+            }
+            .testimonial-card {
+                width: 90%; /* One testimonial per row */
+                min-width: unset;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content > div {
+                width: 90%;
+                text-align: center;
+            }
+            .footer-posts ul, .footer-links ul {
+                padding: 0;
+            }
+            .footer-posts li, .footer-links li {
+                text-align: center;
+            }
+            .footer-contact .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-banner h1 {
+                font-size: 24px;
+            }
+            .section-heading {
+                font-size: 24px;
+            }
+            .service-item-content h2 {
+                font-size: 24px;
+            }
+            .service-item-content .description-text {
+                font-size: 14px;
+            }
+            .testimonial-card h3 {
+                font-size: 20px;
+            }
+            .testimonial-card p {
+                font-size: 14px;
+            }
+            .testimonial-card h4 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">SJ Beastmode Gym</div>
+        <!-- Hamburger Menu Icon -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+         <nav class="navbar" id="main-nav">
+            <ul class="listone">
+                <li><a href="Finalindex.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Pages <i class="fas fa-caret-down"></i></a>
+                    <ul class="lisinlist">
+                        <li> <a href="services.html">Services</a> </li>
+                        <li><a href="Trainer.html">TRAINER </a></li>
+                        <li><a href="Blog grid.html">Blog Grid</a></li>
+                    </ul>
+                </li>
+                <li><a href="Membership.html">Membership</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="contact-number"> +92 3079439537</div>
+    </div>
+
+    <section class="services-banner">
+        <p>Home | <span style="color: #ff4500;"> OUR SERVICES</span> </p>
+        <h1>WHAT WE DO</h1>
+    </section>
+
+    <section class="services-section">
+        <h2 class="section-heading">OUR SERVICES</h2>
+
+        <div class="service-item-group">
+            <div class="service-item">
+                <img src="Images/gallery-06.jpg" alt="Service Image 1" class="service-item-image">
+                <div class="service-item-content">
+                    <p>Service</p>
+                    <h2>Personal Training</h2>
+                    <p class="description-text">
+                        Our certified trainers provide personalized workout plans and one-on-one guidance to help you reach your fitness goals efficiently and safely.
+                    </p>
+                </div>
+            </div>
+            <div class="service-item">
+                <img src="Images/gallery-05.jpg" alt="Service Image 2" class="service-item-image">
+                <div class="service-item-content">
+                    <p>Service</p>
+                    <h2>Group Classes</h2>
+                    <p class="description-text">
+                        Join our energetic group classes, including yoga, Zumba, and HIIT, for a fun and motivating workout experience with others.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-item-group">
+            <div class="service-item">
+                <img src="Images/service-3.jpg" alt="Service Image 3" class="service-item-image">
+                <div class="service-item-content">
+                    <p>Service</p>
+                    <h2>Weightlifting</h2>
+                    <p class="description-text">
+                        Access state-of-the-art weightlifting equipment and receive expert coaching to build strength, muscle, and power.
+                    </p>
+                </div>
+            </div>
+            <div class="service-item">
+                <img src="Images/service-4.jpg" alt="Service Image 4" class="service-item-image">
+                <div class="service-item-content">
+                    <p>Service</p>
+                    <h2>Cardio & Endurance</h2>
+                    <p class="description-text">
+                        Improve your cardiovascular health and endurance with our wide range of treadmills, ellipticals, bikes, and other cardio machines.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-item-group">
+            <div class="service-item">
+                <img src="Images/service-5.jpg" alt="Service Image 5" class="service-item-image">
+                <div class="service-item-content">
+                    <p>Service</p>
+                    <h2>Nutrition Guidance</h2>
+                    <p class="description-text">
+                        Beyond the gym, we offer professional nutrition advice to complement your workouts and optimize your overall health and well-being.
+                    </p>
+                </div>
+            </div>
+            <div class="service-item">
+                <img src="Images/service-6.jpg" alt="Service Image 6" class="service-item-image">
+                <div class="service-item-content">
+                    <p>Service</p>
+                    <h2>Wellness Programs</h2>
+                    <p class="description-text">
+                        Explore our holistic wellness programs, including flexibility training, recovery sessions, and mindfulness practices, for a balanced lifestyle.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <h2 class="section-heading">WHAT PEOPLE SAY</h2>
+        <div class="testimonial-carousel">
+            <div class="testimonial-card">
+                <h3>A great start to a healthy life!</h3>
+                <p>
+                    "Joining SJ Beastmode Gym was the best decision! The trainers are fantastic, and the atmosphere is incredibly motivating. I've seen amazing progress."
+                </p>
+                <h4>John Donas</h4>
+                <span class="author-title">Manager</span>
+            </div>
+            <div class="testimonial-card">
+                <h3>The workout worth attending!</h3>
+                <p>
+                    "Every session at SJ Beastmode Gym is challenging and rewarding. The equipment is top-notch, and the group classes are so much fun!"
+                </p>
+                <h4>Donas Jack</h4>
+                <span class="author-title">Client</span>
+            </div>
+            <div class="testimonial-card">
+                <h3>Very Professional Club and coaches!</h3>
+                <p>
+                    "The professionalism of the coaches and the club's environment at SJ Beastmode Gym is truly impressive. They genuinely care about your success."
+                </p>
+                <h4>Mikel Hussy</h4>
+                <span class="author-title">Athlete</span>
+            </div>
+            <div class="testimonial-card">
+                <h3>Shape your body and stay healthy!</h3>
+                <p>
+                    "Thanks to SJ Beastmode Gym, I've transformed my body and adopted a healthier lifestyle. Their comprehensive approach really works!"
+                </p>
+                <h4>Hiker Jons</h4>
+                <span class="author-title">Member</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-about">
+                <h3>SJ Beastmode Gym</h3>
+                <p>Transform your body and mind with our expert trainers and state-of-the-art facilities.</p>
+                <p>We are dedicated to helping you achieve your fitness goals.</p>
+            </div>
+            <div class="footer-posts">
+                <h3>Recent Posts</h3>
+                <ul>
+                    <li>
+                        <a href="Blog grid.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                    <li>
+                        <a href="Blog grid.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="Membership.html">Membership</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Samundri, Punjab, Pakistan</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            SJ Beastmode Gym © 2025, Designed by <span style="color: #ff4500; font-weight: bold; font-style: italic; font-size: 1.1em;">Sajid Ahmad</span>
+        </div>
+        <div class="owner-name">
+            Designed and Developed by Sajid Ahmad
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mainNav = document.getElementById('main-nav');
+            const lisinlists = document.querySelectorAll('.lisinlist'); // Get all dropdowns
+
+            // Toggle main navigation
+            mobileMenu.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                // Close any open sub-menus when main menu is toggled
+                lisinlists.forEach(subList => {
+                    if (subList.style.display === 'block') {
+                        subList.style.display = 'none';
+                    }
+                });
+            });
+
+            // Toggle sub-menus on mobile
+            const navItemsWithDropdown = document.querySelectorAll('.listone > li');
+            navItemsWithDropdown.forEach(item => {
+                const subList = item.querySelector('.lisinlist');
+                if (subList) {
+                    item.addEventListener('click', function(event) {
+                        // Only toggle if the main menu is active (i.e., on mobile)
+                        if (mainNav.classList.contains('active')) {
+                            // Prevent immediate link navigation
+                            event.preventDefault();
+                            event.stopPropagation(); // Stop event from bubbling up to close main menu
+
+                            // Close other open sub-menus
+                            lisinlists.forEach(otherSubList => {
+                                if (otherSubList !== subList && otherSubList.style.display === 'block') {
+                                    otherSubList.style.display = 'none';
+                                }
+                            });
+
+                            // Toggle current sub-menu
+                            subList.style.display = subList.style.display === 'block' ? 'none' : 'block';
+                        }
+                    });
+                }
+            });
+
+            // Close menu when a link is clicked (optional, but good for UX)
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                         lisinlists.forEach(subList => {
+                            if (subList.style.display === 'block') {
+                                subList.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+
+             // Close menu if clicked outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.topbar') && mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                     lisinlists.forEach(subList => {
+                        if (subList.style.display === 'block') {
+                            subList.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SJ Beastmode Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            background-color: #f8f8f8;
+            padding-top: 70px; /* Space for fixed topbar */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Top Bar */
+        .topbar {
+            background-color: #000;
+            color: #fff;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topbar .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #ff4500;
+        }
+
+        /* Navigation Bar */
+        .navbar .listone {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .listone li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #ff4500;
+        }
+
+        .lisinlist {
+            display: none;
+            position: absolute;
+            background: #000;
+            padding: 10px 0;
+            list-style: none;
+            text-align: left;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            top: 100%;
+            left: 0;
+            z-index: 999;
+        }
+
+        .lisinlist li {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .lisinlist li a {
+            padding: 8px 20px;
+            white-space: nowrap;
+        }
+
+        .listone li:hover .lisinlist {
+            display: block;
+        }
+
+        .lisinlist li:hover {
+            background-color: #333;
+        }
+
+        .contact-number {
+            color: #ff4500;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none; /* Hidden by default on larger screens */
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* About Banner Section */
+        .about-banner {
+            background: url('Images/about-banner-bg.jpg') no-repeat center center/cover;
+            position: relative;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 80px;
+        }
+
+        .about-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .about-banner p, .about-banner h1 {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-banner p {
+            margin-top: 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .about-banner h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 55px;
+            line-height: 1.2;
+        }
+        .about-banner p span {
+            color: #ff4500;
+        }
+
+
+        /* About Section (Main Content) */
+        .about {
+            padding: 80px 20px;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-container .img-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 45%;
+            min-width: 300px;
+            justify-content: center;
+        }
+
+        .about-container .img1 {
+            width: calc(50% - 10px);
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .about-container .img1:hover {
+            transform: scale(1.03);
+        }
+
+        .about-text {
+            width: 50%;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .about-text h2 {
+            text-transform: uppercase;
+            color: #ff4500;
+            font-weight: bold;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .about-text h1 {
+            text-transform: uppercase;
+            color: #333;
+            font-weight: 900;
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .about-text h1 span {
+            color: #ff4500;
+        }
+
+        .about-text .normal-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .servicess {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 35px;
+            background-color: #ff4500;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .servicess:hover {
+            background-color: #e63900;
+        }
+
+        /* Why Choose Us Section */
+        .our-services {
+            background: #f4f4f4;
+            padding: 80px 0;
+        }
+
+        .our-services h2 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: #333;
+            font-weight: 900;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .services-list .service-item {
+            width: 30%;
+            min-width: 300px;
+            background: #fff;
+            margin-bottom: 20px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .service-item:hover {
+            background-color: #ff4500;
+            transform: translateY(-10px);
+            color: #fff;
+        }
+
+        .services-list .service-item h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            text-transform: uppercase;
+            color: #333;
+            transition: color 0.3s ease-in-out;
+        }
+        .service-item:hover h3 {
+            color: #fff;
+        }
+
+        .services-list .service-item p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+            transition: color 0.3s ease-in-out;
+        }
+        .service-item:hover p {
+            color: #eee;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            text-align: center;
+            background: #fff;
+            padding: 80px 0;
+        }
+
+        .gallery .ourgallry {
+            font-size: 38px;
+            color: #333;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .gallery > p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #7a7777;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-images {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-images img {
+            width: 280px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-images img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 60px 20px 20px 20px;
+            font-size: 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-content > div {
+            width: 23%;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #ff4500;
+        }
+
+        .footer-content p, .footer-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-content ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .footer-content ul li a:hover {
+            color: #ff4500;
+        }
+
+        .footer-posts li span {
+            display: block;
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .footer-posts li a {
+            font-weight: bold;
+        }
+
+        .footer-contact .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: flex-start;
+        }
+
+        .footer-contact .social-icons a {
+            color: #ccc;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact .social-icons a:hover {
+            color: #ff4500;
+        }
+
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 15px;
+            color: #999;
+        }
+
+        .footer-bottom span {
+            color: #ff4500;
+            font-weight: bold;
+        }
+
+        .owner-name {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .navbar {
+                margin-left: 0;
+            }
+            /* Adjustments for tablets and smaller desktops */
+            .listone li {
+                margin: 0 10px; /* Slightly reduce space between menu items */
+            }
+            .about-banner h1 {
+                font-size: 45px;
+            }
+            .about-container {
+                flex-direction: column; /* Stack image and text vertically */
+                text-align: center;
+            }
+            .about-container .img-wrapper, .about-text {
+                width: 90%; /* Occupy more width */
+            }
+            .about-container .img1 {
+                width: calc(50% - 10px); /* Maintain two images per row */
+            }
+            .about-text h1 {
+                font-size: 36px;
+            }
+            .our-services h2, .gallery .ourgallry {
+                font-size: 32px;
+            }
+            .services-list .service-item {
+                width: 45%; /* Two items per row */
+            }
+            .gallery-images img {
+                width: 250px;
+                height: 180px;
+            }
+            .footer-content > div {
+                width: 48%; /* Two columns for footer on tablet */
+            }
+            .footer-contact .social-icons {
+                justify-content: center; /* Center icons on smaller screens */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                flex-wrap: wrap; /* Allow wrapping for logo, menu, contact number */
+                justify-content: space-between; /* Space out items */
+                align-items: center;
+                padding: 15px 20px;
+                height: auto; /* Allow height to adjust */
+            }
+            .topbar .logo {
+                margin-bottom: 0; /* Remove margin-bottom from previous media query */
+            }
+            .contact-number {
+                display: none; /* Hide contact number on small mobile for more space */
+            }
+
+            /* Hamburger Menu specific styles */
+            .navbar .listone {
+                display: none; /* Hide main navigation list by default */
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px; /* Position below topbar */
+                left: 0;
+                background-color: #000; /* Dark background for menu */
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+                align-items: center; /* Center menu items */
+            }
+            .navbar .listone.active { /* Class added by JavaScript when menu is open */
+                display: flex;
+            }
+            .listone li {
+                margin: 10px 0; /* Vertical spacing for menu items */
+                width: 100%;
+                text-align: center;
+            }
+            .lisinlist { /* Sub-menu styling for mobile */
+                position: static; /* No longer absolute */
+                width: 100%;
+                box-shadow: none;
+                background: #222; /* Slightly different background for sub-items */
+                text-align: center;
+            }
+            .lisinlist li a {
+                padding: 8px 0; /* Adjust padding for sub-items */
+            }
+
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+
+            /* Remaining existing adjustments */
+            .about-banner {
+                height: 300px;
+                padding-top: 100px; /* Adjust padding-top to account for adjusted topbar */
+            }
+            .about-banner h1 {
+                font-size: 35px;
+            }
+            .about {
+                padding: 50px 20px;
+            }
+            .about-container .img-wrapper {
+                flex-direction: column; /* Stack images vertically */
+                width: 90%;
+                align-items: center;
+            }
+            .about-container .img1 {
+                width: 90%; /* Full width for individual images */
+                height: 200px;
+            }
+            .about-text {
+                width: 100%;
+                text-align: center; /* Center text on mobile */
+            }
+            .about-text h1 {
+                font-size: 30px;
+            }
+            .about-text h2 {
+                font-size: 24px; /* Adjust size for sub-heading */
+            }
+            .our-services h2, .gallery .ourgallry {
+                font-size: 28px;
+            }
+            .services-list .service-item {
+                width: 90%; /* Single column for service items */
+            }
+            .gallery-images {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gallery-images img {
+                width: 90%;
+                height: 220px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content > div {
+                width: 90%;
+                text-align: center; /* Center footer content */
+            }
+            .footer-posts ul, .footer-links ul {
+                padding: 0;
+            }
+            .footer-posts li, .footer-links li {
+                text-align: center;
+            }
+            .footer-contact .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-banner h1 {
+                font-size: 28px;
+            }
+            .about-text h1 {
+                font-size: 24px;
+            }
+            .about-text h2 {
+                font-size: 20px; /* Even smaller for very small screens */
+            }
+            .our-services h2, .gallery .ourgallry {
+                font-size: 24px;
+            }
+            .servicess {
+                padding: 10px 25px;
+                font-size: 14px;
+            }
+            .footer-bottom, .owner-name {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">SJ Beastmode Gym</div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+       <nav class="navbar" id="main-nav">
+            <ul class="listone">
+                <li><a href="Finalindex.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Pages <i class="fas fa-caret-down"></i></a>
+                    <ul class="lisinlist">
+                        <li> <a href="services.html">Services</a> </li>
+                        <li><a href="Trainer.html">TRAINER </a></li>
+                        <li><a href="Blog grid.html">Blog Grid</a></li>
+                    </ul>
+                </li>
+                <li><a href="Membership.html">Membership</a></li>
+                <li><a href="courses.html">Courses </a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="contact-number"> +92 3079439537</div>
+    </div>
+
+    <section class="about-banner">
+        <p>Home | <span style="color: #ff4500;"> About Us</span> </p>
+        <h1>What We Are</h1>
+    </section>
+
+    <section class="about">
+        <div class="about-container">
+            <div class="img-wrapper">
+                <img src="Images/img-6.jpg" class="img1" alt="Gym Interior 1">
+                <img src="Images/img-7.jpg" class="img1" alt="Gym Interior 2">
+            </div>
+            <div class="about-text">
+                <h2>Est: 1990</h2>
+                <h1>
+                    Having <span style="color: #ff4500;">10 years</span> of experience in fitness
+                </h1>
+                <p class="normal-text">
+                    Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis Theme natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam lorem ante, dapibus in.
+                </p>
+                <a href="services.html" class="servicess">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="our-services">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="services-list">
+                <div class="service-item">
+                    <h3>Modern Equipment</h3>
+                    <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+                </div>
+                <div class="service-item">
+                    <h3>PROFESSIONAL TRAINER</h3>
+                    <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+                </div>
+                <div class="service-item">
+                    <h3>HEALTHY DIET Plan</h3>
+                    <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+                </div>
+                <div class="service-item">
+                    <h3>24/7 Helping People</h3>
+                    <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Unique to Your Needs</h3>
+                    <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Online Payment</h3>
+                    <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="container">
+            <p class="ourgallry">Our Gallery</p>
+            <p>We offer more than 35 group exercises, aerobic classes each week.</p>
+            <div class="gallery-images">
+                <img src="Images/gallery-02.jpg" alt="Gym gallery image 1">
+                <img src="Images/gallery-03.jpg" alt="Gym gallery image 2">
+                <img src="Images/gallery-04.jpg" alt="Gym gallery image 3">
+                <img src="Images/gallery-05.jpg" alt="Gym gallery image 4">
+            </div>
+            <div class="gallery-images">
+                <img src="Images/gallery-05.jpg" alt="Gym gallery image 5">
+                <img src="Images/gallery-06.jpg" alt="Gym gallery image 6">
+                <img src="Images/gallery-07.jpg" alt="Gym gallery image 7">
+                <img src="Images/gallery-08.jpg" alt="Gym gallery image 8">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-about">
+                <h3>SJ Beastmode Gym</h3>
+                <p>Transform your body and mind with our expert trainers and state-of-the-art facilities.</p>
+                <p>We are dedicated to helping you achieve your fitness goals.</p>
+            </div>
+            <div class="footer-posts">
+                <h3>Recent Posts</h3>
+                <ul>
+                    <li>
+                        <a href="courses.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                    <li>
+                        <a href="courses.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="Membership.html">Membership</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Samundri, Punjab, Pakistan</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            SJ Beastmode Gym © 2025, Theme By <span style="color: #ff4500;">Sajid Ahmad </span>
+        </div>
+        <div class="owner-name">
+            Designed and Developed by Sajid Ahmad
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navList = document.querySelector('.navbar .listone');
+            const lisinlists = document.querySelectorAll('.lisinlist'); // Get all dropdowns
+
+            // Toggle main navigation
+            mobileMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+                // Close any open sub-menus when main menu is toggled
+                lisinlists.forEach(subList => {
+                    if (subList.style.display === 'block') {
+                        subList.style.display = 'none';
+                    }
+                });
+            });
+
+            // Toggle sub-menus on mobile
+            const navItemsWithDropdown = document.querySelectorAll('.listone > li');
+            navItemsWithDropdown.forEach(item => {
+                const subList = item.querySelector('.lisinlist');
+                if (subList) {
+                    item.addEventListener('click', function(event) {
+                        // Only toggle if the main menu is active (i.e., on mobile)
+                        if (navList.classList.contains('active')) {
+                            // Prevent immediate link navigation
+                            event.preventDefault();
+                            event.stopPropagation(); // Stop event from bubbling up to close main menu
+
+                            // Close other open sub-menus
+                            lisinlists.forEach(otherSubList => {
+                                if (otherSubList !== subList && otherSubList.style.display === 'block') {
+                                    otherSubList.style.display = 'none';
+                                }
+                            });
+
+                            // Toggle current sub-menu
+                            subList.style.display = subList.style.display === 'block' ? 'none' : 'block';
+                        }
+                    });
+                }
+            });
+
+            // Close menu when a link is clicked (optional, but good for UX)
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (navList.classList.contains('active')) {
+                        navList.classList.remove('active');
+                         lisinlists.forEach(subList => {
+                            if (subList.style.display === 'block') {
+                                subList.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+
+             // Close menu if clicked outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.topbar') && navList.classList.contains('active')) {
+                    navList.classList.remove('active');
+                     lisinlists.forEach(subList => {
+                        if (subList.style.display === 'block') {
+                            subList.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

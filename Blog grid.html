@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Grid - SJ Beastmode Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+            padding-top: 70px; /* Space for fixed topbar */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Top Bar & Navbar */
+        .topbar {
+            background-color: #000;
+            color: #fff;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topbar .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #ff4500;
+        }
+
+        .navbar .listone {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .listone li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #ff4500;
+        }
+
+        .lisinlist {
+            display: none;
+            position: absolute;
+            background: #000;
+            padding: 10px 0;
+            list-style: none;
+            text-align: left;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            top: 100%;
+            left: 0;
+            z-index: 999;
+        }
+
+        .lisinlist li {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .lisinlist li a {
+            padding: 8px 20px;
+            white-space: nowrap;
+        }
+
+        .listone li:hover .lisinlist {
+            display: block;
+        }
+
+        .lisinlist li:hover {
+            background-color: #333;
+        }
+
+        .contact-number {
+            color: #ff4500;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none; /* Hidden by default, shown on smaller screens */
+            font-size: 30px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* Blog Banner Section */
+        .blog-banner {
+            background: url('Images/blog-banner-bg.jpg') no-repeat center center/cover;
+            position: relative;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        .blog-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        .blog-banner h1 {
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 50px;
+            line-height: 1.2;
+        }
+
+        /* Blog Grid Section */
+        .gallery { /* Keeping original class name as requested */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            perspective: 1000px; /* Added for 3D effect on children */
+        }
+
+        .image {
+            width: calc(33.33% - 20px);
+            min-width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            transform-style: preserve-3d; /* Important for 3D transforms */
+        }
+
+        .image:hover {
+            transform: translateY(-10px) translateZ(20px); /* Lift and move forward in 3D space */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* More pronounced shadow for depth */
+        }
+
+        .image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .image p {
+            margin-top: 0;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .image h4 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+        .image h4:hover {
+            color: #ff4500;
+        }
+
+        .image a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .image .mb-4 {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 20px 0;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+
+        .page-item {
+            margin: 0 5px;
+        }
+
+        .page-link {
+            display: block;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #ff4500;
+            background-color: #fff;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .page-link:hover {
+            background-color: #ff4500;
+            color: #fff;
+            border-color: #ff4500;
+        }
+
+        /* Footer (Consistent across all pages) */
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 60px 20px 20px 20px;
+            font-size: 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-content > div {
+            width: 23%;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #ff4500;
+        }
+
+        .footer-content p, .footer-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-content ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .footer-content ul li a:hover {
+            color: #ff4500;
+        }
+
+        .footer-posts li span {
+            display: block;
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .footer-posts li a {
+            font-weight: bold;
+        }
+
+        .footer-contact .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: flex-start;
+        }
+
+        .footer-contact .social-icons a {
+            color: #ccc;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact .social-icons a:hover {
+            color: #ff4500;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 15px;
+            color: #999;
+        }
+
+        .footer-bottom span {
+            color: #ff4500;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .owner-name {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .navbar .listone {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            .listone li {
+                margin: 0 10px;
+            }
+            .blog-banner h1 {
+                font-size: 40px;
+            }
+            .image {
+                width: calc(50% - 20px); /* 2 items per row */
+            }
+            .footer-content > div {
+                width: 48%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px; /* Adjust for fixed topbar */
+            }
+            .topbar {
+                flex-direction: row; /* Keep logo and hamburger on one line */
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 20px;
+            }
+            .topbar .logo {
+                margin-bottom: 0;
+            }
+            .navbar {
+                display: none; /* Hide regular menu on small screens */
+                flex-direction: column;
+                width: 100%;
+                background-color: #000;
+                position: absolute;
+                top: 70px; /* Below the topbar */
+                left: 0;
+                padding: 10px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+                max-height: 0; /* Initially collapsed */
+                overflow: hidden;
+                transition: max-height 0.3s ease-out; /* Smooth transition */
+            }
+
+            .navbar.active {
+                display: flex;
+                max-height: 500px; /* Sufficient height to show all menu items */
+            }
+
+            .listone li {
+                margin: 0;
+                text-align: center;
+                border-bottom: 1px solid #333; /* Separator for menu items */
+                width: 100%;
+            }
+            .listone li:last-child {
+                border-bottom: none;
+            }
+            .navbar ul li a {
+                padding: 15px 0;
+            }
+            .lisinlist {
+                position: static; /* Allow dropdown to flow in mobile menu */
+                width: 100%;
+                box-shadow: none;
+                padding-left: 0; /* Remove indent for dropdowns in mobile menu */
+                background: #000;
+                text-align: center;
+            }
+            .lisinlist li a {
+                padding: 8px 10px; /* Adjust padding for dropdown links */
+            }
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+            .topbar .contact-number {
+                display: none; /* Hide contact number on small screens */
+            }
+
+            .blog-banner {
+                height: 200px;
+                margin-bottom: 20px;
+            }
+            .blog-banner h1 {
+                font-size: 30px;
+            }
+            .gallery {
+                padding: 10px;
+                flex-direction: column; /* Stack items vertically */
+                align-items: center;
+            }
+            .image {
+                width: 90%; /* 1 item per row */
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content > div {
+                width: 90%;
+                text-align: center;
+            }
+            .footer-posts ul, .footer-links ul {
+                padding: 0;
+            }
+            .footer-posts li, .footer-links li {
+                text-align: center;
+            }
+            .footer-contact .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-banner h1 {
+                font-size: 24px;
+            }
+            .image h4 {
+                font-size: 18px;
+            }
+            .image .mb-4 {
+                font-size: 14px;
+            }
+            .page-link {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">SJ Beastmode Gym</div>
+        <!-- Hamburger Menu Icon -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+      <nav class="navbar" id="main-nav">
+            <ul class="listone">
+                <li><a href="Finalindex.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Pages <i class="fas fa-caret-down"></i></a>
+                    <ul class="lisinlist">
+                        <li> <a href="services.html">Services</a> </li>
+                        <li><a href="Trainer.html">TRAINER </a></li>
+                        <li><a href="Blog grid.html">Blog Grid</a></li>
+                    </ul>
+                </li>
+                <li><a href="Membership.html">Membership</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="contact-number">
+            +92 307 9439537
+        </div>
+    </div>
+
+    <section class="blog-banner">
+        <h1>BLOG ARTICLES</h1>
+    </section>
+
+    <div class="gallery">
+        <div class="image">
+            <img src="Images/blog-post-5.jpg" alt="Person doing battle ropes">
+            <p>March 25, 2019 | John Stain</p>
+            <a href="blog-single.html"><h4>Make your fitness Boost with us</h4></a>
+            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, minima.</p>
+        </div>
+        <div class="image">
+            <img src="Images/blog-post-6.jpg" alt="Healthy food plate">
+            <p>March 25, 2019 | John Stain</p>
+            <a href="blog-single.html"><h4>Eternity beauty health diet plan</h4></a>
+            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, minima.</p>
+        </div>
+        <div class="image">
+            <img src="Images/post3.jpg" alt="Woman running on treadmill">
+            <p>March 25, 2019 | John Stain</p>
+            <a href="blog-single.html"><h4>Ever too late to lose weight?</h4></a>
+            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, minima.</p>
+        </div>
+        <div class="image">
+            <img src="Images/post4.jpg" alt="Gym equipment">
+            <p>March 25, 2019 | John Stain</p>
+            <a href="blog-single.html"><h4>Make your fitness Boost with us</h4></a>
+            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, minima.</p>
+        </div>
+        <div class="image">
+            <img src="Images/blog-post-5.jpg" alt="Person doing battle ropes again">
+            <p>March 25, 2019 | John Stain</p>
+            <a href="blog-single.html"><h4>Eternity beauty health diet plan</h4></a>
+            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, minima.</p>
+        </div>
+        <div class="image">
+            <img src="Images/post6.jpg" alt="Workout session">
+            <p>March 25, 2019 | John Stain</p>
+            <a href="blog-single.html"><h4>Ever too late to lose weight?</h4></a>
+            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, minima.</p>
+        </div>
+    </div>
+
+    <ul class="pagination">
+        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+        <li class="page-item"><a class="page-link" href="services.html">1</a></li>
+        <li class="page-item"><a class="page-link" href="courses.html">2</a></li>
+        <li class="page-item"><a class="page-link" href="about.html">3</a></li>
+        <li class="page-item"><a class="page-link" href="Membership.html">Next</a></li>
+    </ul>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-about">
+                <h3>SJ Beastmode Gym</h3>
+                <p>Transform your body and mind with our expert trainers and state-of-the-art facilities.</p>
+                <p>We are dedicated to helping you achieve your fitness goals.</p>
+            </div>
+            <div class="footer-posts">
+                <h3>Recent Posts</h3>
+                <ul>
+                    <li>
+                        <a href="courses.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                    <li>
+                        <a href="courses.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="Membership.html">Membership</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Samundri, Punjab, Pakistan</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            SJ Beastmode Gym © 2025, Designed by <span style="color: #ff4500; font-weight: bold; font-style: italic; font-size: 1.1em;">Sajid Ahmad</span>
+        </div>
+        <div class="owner-name">
+            Designed and Developed by Sajid Ahmad
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mainNav = document.getElementById('main-nav');
+            const lisinlists = document.querySelectorAll('.lisinlist'); // Get all dropdowns
+
+            // Toggle main navigation
+            mobileMenu.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                // Close any open sub-menus when main menu is toggled
+                lisinlists.forEach(subList => {
+                    if (subList.style.display === 'block') {
+                        subList.style.display = 'none';
+                    }
+                });
+            });
+
+            // Toggle sub-menus on mobile
+            const navItemsWithDropdown = document.querySelectorAll('.listone > li');
+            navItemsWithDropdown.forEach(item => {
+                const subList = item.querySelector('.lisinlist');
+                if (subList) {
+                    item.addEventListener('click', function(event) {
+                        // Only toggle if the main menu is active (i.e., on mobile)
+                        if (mainNav.classList.contains('active')) {
+                            // Prevent immediate link navigation
+                            event.preventDefault();
+                            event.stopPropagation(); // Stop event from bubbling up to close main menu
+
+                            // Close other open sub-menus
+                            lisinlists.forEach(otherSubList => {
+                                if (otherSubList !== subList && otherSubList.style.display === 'block') {
+                                    otherSubList.style.display = 'none';
+                                }
+                            });
+
+                            // Toggle current sub-menu
+                            subList.style.display = subList.style.display === 'block' ? 'none' : 'block';
+                        }
+                    });
+                }
+            });
+
+            // Close menu when a link is clicked (optional, but good for UX)
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                         lisinlists.forEach(subList => {
+                            if (subList.style.display === 'block') {
+                                subList.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+
+             // Close menu if clicked outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.topbar') && mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                     lisinlists.forEach(subList => {
+                        if (subList.style.display === 'block') {
+                            subList.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

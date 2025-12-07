@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainers - SJ Beastmode Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+            padding-top: 70px; /* Space for fixed topbar */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Top Bar & Navbar */
+        .topbar {
+            background-color: #000;
+            color: #fff;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topbar .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #ff4500;
+        }
+
+        .navbar .listone {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .listone li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 0;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #ff4500;
+        }
+
+        .lisinlist {
+            display: none;
+            position: absolute;
+            background: #000;
+            padding: 10px 0;
+            list-style: none;
+            text-align: left;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            top: 100%;
+            left: 0;
+            z-index: 999;
+        }
+
+        .lisinlist li {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .lisinlist li a {
+            padding: 8px 20px;
+            white-space: nowrap;
+        }
+
+        .listone li:hover .lisinlist {
+            display: block;
+        }
+
+        .lisinlist li:hover {
+            background-color: #333;
+        }
+
+        .contact-number {
+            color: #ff4500;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none; /* Hidden by default, shown on smaller screens */
+            font-size: 30px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* Trainer Banner Section */
+        .trainer-banner {
+            background: url('Images/trainer-banner-bg.jpg') no-repeat center center/cover;
+            position: relative;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        .trainer-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .trainer-banner p, .trainer-banner h1 {
+            position: relative;
+            z-index: 2;
+        }
+        .trainer-banner p {
+            margin-top: 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .trainer-banner p span {
+            color: #ff4500;
+        }
+        .trainer-banner h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 50px;
+            line-height: 1.2;
+        }
+
+        /* Our Trainers Section */
+        .our-trainers-section {
+            padding: 60px 0;
+        }
+
+        .section-heading {
+            font-size: 38px;
+            color: #333;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            margin: 0 0 50px 0;
+        }
+
+        .trainer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            gap: 40px;
+            perspective: 1000px; /* Added for 3D effect on children */
+        }
+
+        .trainer-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: calc(50% - 20px);
+            min-width: 320px;
+            text-align: center;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d; /* Important for 3D transforms */
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px) translateZ(20px); /* Lift and move forward in 3D space */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* More pronounced shadow for depth */
+        }
+
+        .trainer-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .trainer-details {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .trainer-details h2 {
+            text-transform: uppercase;
+            color: #ff4500;
+            font-weight: 900;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .trainer-details .trainer-title {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .trainer-details .trainer-bio {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .trainer-details .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .trainer-details .social-links a {
+            color: #555;
+            font-size: 22px;
+            transition: color 0.3s ease;
+        }
+
+        .trainer-details .social-links a:hover {
+            color: #ff4500;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 60px 20px 20px 20px;
+            font-size: 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-content > div {
+            width: 23%;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #ff4500;
+        }
+
+        .footer-content p, .footer-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-content ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .footer-content ul li a:hover {
+            color: #ff4500;
+        }
+
+        .footer-posts li span {
+            display: block;
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .footer-posts li a {
+            font-weight: bold;
+        }
+
+        .footer-contact .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: flex-start;
+        }
+
+        .footer-contact .social-icons a {
+            color: #ccc;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact .social-icons a:hover {
+            color: #ff4500;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 15px;
+            color: #999;
+        }
+
+        .footer-bottom span {
+            color: #ff4500;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .owner-name {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .navbar .listone {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            .listone li {
+                margin: 0 10px;
+            }
+            .trainer-banner h1 {
+                font-size: 40px;
+            }
+            .section-heading {
+                font-size: 32px;
+            }
+            .trainer-card {
+                width: calc(50% - 20px); /* Keep two per row */
+            }
+            .footer-content > div {
+                width: 48%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px; /* Adjust for fixed topbar */
+            }
+            .topbar {
+                flex-direction: row; /* Keep logo and hamburger on one line */
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 20px;
+            }
+            .topbar .logo {
+                margin-bottom: 0;
+            }
+            .navbar {
+                display: none; /* Hide regular menu on small screens */
+                flex-direction: column;
+                width: 100%;
+                background-color: #000;
+                position: absolute;
+                top: 70px; /* Below the topbar */
+                left: 0;
+                padding: 10px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+                max-height: 0; /* Initially collapsed */
+                overflow: hidden;
+                transition: max-height 0.3s ease-out; /* Smooth transition */
+            }
+
+            .navbar.active {
+                display: flex;
+                max-height: 500px; /* Sufficient height to show all menu items */
+            }
+
+            .listone li {
+                margin: 0;
+                text-align: center;
+                border-bottom: 1px solid #333; /* Separator for menu items */
+                width: 100%;
+            }
+            .listone li:last-child {
+                border-bottom: none;
+            }
+            .navbar ul li a {
+                padding: 15px 0;
+            }
+            .lisinlist {
+                position: static; /* Allow dropdown to flow in mobile menu */
+                width: 100%;
+                box-shadow: none;
+                padding-left: 0; /* Remove indent for dropdowns in mobile menu */
+                background: #000;
+                text-align: center;
+            }
+            .lisinlist li a {
+                padding: 8px 10px; /* Adjust padding for dropdown links */
+            }
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+            .topbar .contact-number {
+                display: none; /* Hide contact number on small screens */
+            }
+
+            .trainer-banner {
+                height: 200px;
+                margin-bottom: 20px;
+            }
+            .trainer-banner h1 {
+                font-size: 30px;
+            }
+            .section-heading {
+                font-size: 28px;
+                margin: 30px 0 20px 0;
+            }
+            .trainer-grid {
+                gap: 20px;
+            }
+            .trainer-card {
+                width: 90%; /* One item per row */
+                min-width: unset;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content > div {
+                width: 90%;
+                text-align: center;
+            }
+            .footer-posts ul, .footer-links ul {
+                padding: 0;
+            }
+            .footer-posts li, .footer-links li {
+                text-align: center;
+            }
+            .footer-contact .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .trainer-banner h1 {
+                font-size: 24px;
+            }
+            .section-heading {
+                font-size: 24px;
+            }
+            .trainer-details h2 {
+                font-size: 24px;
+            }
+            .trainer-details .trainer-bio {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">SJ Beastmode Gym</div>
+        <!-- Hamburger Menu Icon -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+         <nav class="navbar" id="main-nav">
+            <ul class="listone">
+                <li><a href="Finalindex.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li class="dropdown">
+                    <a href="#">Pages <i class="fas fa-caret-down"></i></a>
+                    <ul class="lisinlist">
+                        <li> <a href="services.html">Services</a> </li>
+                        <li><a href="Trainer.html">TRAINER </a></li>
+                        <li><a href="Blog grid.html">Blog Grid</a></li>
+                    </ul>
+                </li>
+                <li><a href="Membership.html">Membership</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="contact-number"> +92 3079439537</div>
+    </div>
+
+    <section class="trainer-banner">
+        <p>Home | <span style="color: #ff4500;"> OUR TEAM</span> </p>
+        <h1>MEET OUR TRAINERS</h1>
+    </section>
+
+    <section class="our-trainers-section">
+        <h2 class="section-heading">MEET OUR EXPERT TRAINERS</h2>
+
+        <div class="trainer-grid">
+            <div class="trainer-card">
+                <img src="Images/team-1.jpg" alt="Trainer Bruce John" class="trainer-image">
+                <div class="trainer-details">
+                    <h2>Bruice John</h2>
+                    <p class="trainer-title">Cross Expert Trainer</p>
+                    <p class="trainer-bio">
+                        Growing up, I've always been deeply involved in sports, fitness, and athleticism. My passion took on new meaning in 2007 after an injury, inspiring me to help others achieve their peak physical condition.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trainer-card">
+                <img src="Images/team-2.jpg" alt="Trainer Virgil Cook" class="trainer-image">
+                <div class="trainer-details">
+                    <h2>Virgil Cook</h2>
+                    <p class="trainer-title">Strength & Conditioning Specialist</p>
+                    <p class="trainer-bio">
+                        My journey in fitness began with a focus on strength and conditioning. I believe in holistic training that builds not just muscle, but also mental resilience and overall well-being.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trainer-grid">
+            <div class="trainer-card">
+                <img src="Images/team-3.jpg" alt="Trainer Julie Collins" class="trainer-image">
+                <div class="trainer-details">
+                    <h2>Julie Collins</h2>
+                    <p class="trainer-title">Yoga & Flexibility Coach</p>
+                    <p class="trainer-bio">
+                        I specialize in guiding clients through transformative yoga and flexibility practices. My goal is to enhance mobility, reduce stress, and promote a balanced and peaceful lifestyle.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trainer-card">
+                <img src="Images/team-4.jpg" alt="Trainer Thomas Vel" class="trainer-image">
+                <div class="trainer-details">
+                    <h2>Thomas Vel</h2>
+                    <p class="trainer-title">Nutrition & Wellness Advisor</p>
+                    <p class="trainer-bio">
+                        As a nutrition and wellness advisor, I empower clients to make sustainable dietary choices that fuel their fitness goals and contribute to long-term health and vitality.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-about">
+                <h3>SJ Beastmode Gym</h3>
+                <p>Transform your body and mind with our expert trainers and state-of-the-art facilities.</p>
+                <p>We are dedicated to helping you achieve your fitness goals.</p>
+            </div>
+            <div class="footer-posts">
+                <h3>Recent Posts</h3>
+                <ul>
+                    <li>
+                        <a href="Blog grid.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                    <li>
+                        <a href="Blog grid.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="Membership.html">Membership</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Samundri, Punjab, Pakistan</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/923079439537" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=sajidahmadusat@gmail.com&su=Hi Sajid Ahmad&body=I want to contact you for a deal." target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            SJ Beastmode Gym © 2025, Designed by <span style="color: #ff4500; font-weight: bold; font-style: italic; font-size: 1.1em;">Sajid Ahmad</span>
+        </div>
+        <div class="owner-name">
+            Designed and Developed by Sajid Ahmad
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mainNav = document.getElementById('main-nav');
+            const lisinlists = document.querySelectorAll('.lisinlist'); // Get all dropdowns
+
+            // Toggle main navigation
+            mobileMenu.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                // Close any open sub-menus when main menu is toggled
+                lisinlists.forEach(subList => {
+                    if (subList.style.display === 'block') {
+                        subList.style.display = 'none';
+                    }
+                });
+            });
+
+            // Toggle sub-menus on mobile
+            const navItemsWithDropdown = document.querySelectorAll('.listone > li');
+            navItemsWithDropdown.forEach(item => {
+                const subList = item.querySelector('.lisinlist');
+                if (subList) {
+                    item.addEventListener('click', function(event) {
+                        // Only toggle if the main menu is active (i.e., on mobile)
+                        if (mainNav.classList.contains('active')) {
+                            // Prevent immediate link navigation
+                            event.preventDefault();
+                            event.stopPropagation(); // Stop event from bubbling up to close main menu
+
+                            // Close other open sub-menus
+                            lisinlists.forEach(otherSubList => {
+                                if (otherSubList !== subList && otherSubList.style.display === 'block') {
+                                    otherSubList.style.display = 'none';
+                                }
+                            });
+
+                            // Toggle current sub-menu
+                            subList.style.display = subList.style.display === 'block' ? 'none' : 'block';
+                        }
+                    });
+                }
+            });
+
+            // Close menu when a link is clicked (optional, but good for UX)
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                         lisinlists.forEach(subList => {
+                            if (subList.style.display === 'block') {
+                                subList.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+
+             // Close menu if clicked outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.topbar') && mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                     lisinlists.forEach(subList => {
+                        if (subList.style.display === 'block') {
+                            subList.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
